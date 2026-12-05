@@ -79,6 +79,7 @@ void Camera::setupQueues(std::shared_ptr<dai::Device> device) {
         convConfig.addExposureOffset = ph->getParam<bool>(ParamNames::ADD_EXPOSURE_OFFSET);
         convConfig.expOffset = static_cast<dai::CameraExposureOffset>(ph->getParam<int>(ParamNames::EXPOSURE_OFFSET));
         convConfig.reverseSocketOrder = ph->getParam<bool>(ParamNames::REVERSE_STEREO_SOCKET_ORDER);
+        convConfig.rgb8 = ph->getParam<bool>("i_rgb8");
 
         utils::ImgPublisherConfig pubConfig;
         pubConfig.daiNodeName = getName();

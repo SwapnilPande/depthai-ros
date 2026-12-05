@@ -14,6 +14,8 @@
 #include "depthai_ros_driver_v3/utils.hpp"
 #include "ffmpeg_image_transport_msgs/msg/ffmpeg_packet.hpp"
 #include "image_transport/image_transport.hpp"
+#include "opencv2/imgproc.hpp"
+#include "sensor_msgs/image_encodings.hpp"
 #include "sensor_msgs/msg/compressed_image.hpp"
 
 namespace depthai_ros_driver {
@@ -241,6 +243,12 @@ std::shared_ptr<Image> ImagePublisher::convertData(const std::shared_ptr<dai::AD
         info.header = rawMsg.header;
         sensor_msgs::msg::Image::UniquePtr msg = std::make_unique<sensor_msgs::msg::Image>(rawMsg);
         img->image = std::move(msg);
+    }
+    // The bridge converts color to bgr8; swap the channels in place (~1 pass over the image)
+    if(convConfig.rgb8 && img->image && img->image->encoding == sensor_msgs::image_encodings::BGR8) {
+        cv::Mat mat(img->image->height, img->image->width, CV_8UC3, img->image->data.data(), img->image->step);
+        cv::cvtColor(mat, mat, cv::COLOR_BGR2RGB);
+        img->image->encoding = sensor_msgs::image_encodings::RGB8;
     }
     if(pubConfig.rectified) {
         info.r[0] = info.r[4] = info.r[8] = 1.0;

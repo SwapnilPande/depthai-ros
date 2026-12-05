@@ -55,6 +55,8 @@ struct ImgConverterConfig {
     double alphaScaling = 1.0;
     bool outputDisparity = false;
     std::string ffmpegEncoder = "libx264";
+    // Publish raw color as rgb8 instead of the bridge's bgr8
+    bool rgb8 = false;
 };
 
 struct ImgPublisherConfig {

@@ -53,6 +53,7 @@ void SensorParamHandler::declareParams(std::shared_ptr<dai::node::Camera> cam, b
     declareAndLogParam<std::string>(ParamNames::RESIZE_MODE, "CROP");
     declareAndLogParam<int>(ParamNames::ROTATION, 0);
     declareAndLogParam<bool>("i_rotate_on_host", false);
+    declareAndLogParam<bool>("i_rgb8", false);
 
     size_t iso = declareAndLogParam(ParamNames::ISO, 800, getRangedIntDescriptor(100, 1600));
     size_t exposure = declareAndLogParam(ParamNames::EXPOSURE, 1000, getRangedIntDescriptor(1, 33000));
